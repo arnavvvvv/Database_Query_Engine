@@ -1,0 +1,19 @@
+# build products
+*.o
+*.d
+Test.exe
+Test.exe.stackdump
+trace
+list
+
+# outputs of runs
+output.txt
+out/
+build/
+*.tmp
+runs/
+
+# editors and macOS
+.DS_Store
+.vscode/
+*.swp

@@ -1,8 +1,12 @@
 #include "InStream.h"
 
-InStreamPlan::InStreamPlan (Plan * const input) : _input (input)
+InStreamPlan::InStreamPlan (Plan * const input, std::vector<int> const & keys,
+		SortMode const mode, int const counted)
+	: _input (input), _keys (keys), _mode (mode), _counted (counted)
 {
 	TRACE (false);
+	ParamAssert (input != NULL);
+	ParamAssert ( ! keys.empty ());
 } // InStreamPlan::InStreamPlan
 
 InStreamPlan::~InStreamPlan ()
@@ -32,5 +36,6 @@ InStreamIterator::~InStreamIterator ()
 Record * InStreamIterator::next ()
 {
 	TRACE (false);
+	// TODO (step 5): in-stream DISTINCT and COUNT
 	return NULL;
 } // InStreamIterator::next

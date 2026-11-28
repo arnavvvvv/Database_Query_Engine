@@ -1,9 +1,13 @@
 #include "Sort.h"
 #include "MemHierarchy.h"
 
-SortPlan::SortPlan (Plan * const input) : _input (input)
+SortPlan::SortPlan (Plan * const input, std::vector<int> const & keys,
+		SortMode const mode, int const counted)
+	: _input (input), _keys (keys), _mode (mode), _counted (counted)
 {
 	TRACE (false);
+	ParamAssert (input != NULL);
+	ParamAssert ( ! keys.empty ());
 } // SortPlan::SortPlan
 
 SortPlan::~SortPlan ()
@@ -43,7 +47,8 @@ SortIterator::SortIterator (SortPlan const * const plan) :
 	}
 	delete _input;
 
-	// bubble sort
+	// bubble sort on whole records
+	// TODO (step 4): sort on _plan->_keys; (step 7) external merge sort
 	size_t const n = _rows.size ();
 	for (size_t pass = 0;  pass + 1 < n;  ++ pass)
 	{

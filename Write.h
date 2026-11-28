@@ -1,3 +1,5 @@
+#pragma once
+
 #include "Iterator.h"
 
 // Pass-through operator that writes every row it sees to a file,

@@ -1,19 +1,24 @@
 #include "Filter.h"
 
-FilterPlan::FilterPlan (Plan * const input) : _input (input)
+FilterPlan::FilterPlan (Plan * const input, int const column, Op const op,
+		char const * const value)
+	: _input (input), _column (column), _op (op),
+	_value (value != NULL ? value : "")
 {
-	TRACE (true);
+	TRACE (false);
+	ParamAssert (input != NULL);
+	ParamAssert (column >= 0);
 } // FilterPlan::FilterPlan
 
 FilterPlan::~FilterPlan ()
 {
-	TRACE (true);
+	TRACE (false);
 	delete _input;
 } // FilterPlan::~FilterPlan
 
 Iterator * FilterPlan::init () const
 {
-	TRACE (true);
+	TRACE (false);
 	return new FilterIterator (this);
 } // FilterPlan::init
 
@@ -21,12 +26,12 @@ FilterIterator::FilterIterator (FilterPlan const * const plan) :
 	_plan (plan), _input (plan->_input->init ()),
 	_consumed (0), _produced (0)
 {
-	TRACE (true);
+	TRACE (false);
 } // FilterIterator::FilterIterator
 
 FilterIterator::~FilterIterator ()
 {
-	TRACE (true);
+	TRACE (false);
 
 	delete _input;
 
@@ -35,16 +40,16 @@ FilterIterator::~FilterIterator ()
 			(unsigned long) (_consumed));
 } // FilterIterator::~FilterIterator
 
-bool FilterIterator::next ()
+Record * FilterIterator::next ()
 {
-	TRACE (true);
+	TRACE (false);
 
-	do
-	{
-		if ( ! _input->next ())  return false;
-		++ _consumed;
-	} while (_consumed % 2 == 0);
+	// TODO (step 3): evaluate the predicate; rows that fail it are deleted
+	// here, since a filter is their final consumer
+	Record * const row = _input->next ();
+	if (row == NULL)  return NULL;
 
+	++ _consumed;
 	++ _produced;
-	return true;
+	return row;
 } // FilterIterator::next
